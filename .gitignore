@@ -1,0 +1,10 @@
+build/
+Debug/
+Release/
+Drivers/
+Middlewares/
+*.zip
+*.bin
+*.elf
+*.hex
+*.map
