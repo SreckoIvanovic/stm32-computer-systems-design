@@ -1,0 +1,559 @@
+======================================================================
+cdc_n1_test.py  -  2026-11-13 12:03:40
+======================================================================
+Vrata COM3 odprta: 115200 bit/s, 8 podatkovnih bitov, brez paritete, 1 stop bit, časovna omejitev 500 ms
+
+=== BESEDILNI PROTOKOL ===
+
+--- Začetno stanje ---
+- RESET<CR><LF> -> OK RESET 00
+  TX: [52 45 53 45 54 0D 0A]  "RESET<CR><LF>"
+  RX: [4F 4B 20 52 45 53 45 54 20 30 30 0D 0A]  "OK RESET 00<CR><LF>"
+  [OK]     RESET<CR><LF> -> OK RESET 00
+- PING<LF> -> OK PONG
+  TX: [50 49 4E 47 0A]  "PING<LF>"
+  RX: [4F 4B 20 50 4F 4E 47 0D 0A]  "OK PONG<CR><LF>"
+  [OK]     PING<LF> -> OK PONG
+- GET<LF> -> OK GET 00
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 30 30 0D 0A]  "OK GET 00<CR><LF>"
+  [OK]     GET<LF> -> OK GET 00
+
+--- SET in GET ---
+- SET 01 -> OK SET 01
+  TX: [53 45 54 20 30 31 0A]  "SET 01<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 31 0D 0A]  "OK SET 01<CR><LF>"
+  [OK]     SET 01 -> OK SET 01
+- GET -> OK GET 01
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 30 31 0D 0A]  "OK GET 01<CR><LF>"
+  [OK]     GET -> OK GET 01
+- SET 80 -> OK SET 80
+  TX: [53 45 54 20 38 30 0A]  "SET 80<LF>"
+  RX: [4F 4B 20 53 45 54 20 38 30 0D 0A]  "OK SET 80<CR><LF>"
+  [OK]     SET 80 -> OK SET 80
+- GET -> OK GET 80
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 38 30 0D 0A]  "OK GET 80<CR><LF>"
+  [OK]     GET -> OK GET 80
+- SET A5 -> OK SET A5
+  TX: [53 45 54 20 41 35 0A]  "SET A5<LF>"
+  RX: [4F 4B 20 53 45 54 20 41 35 0D 0A]  "OK SET A5<CR><LF>"
+  [OK]     SET A5 -> OK SET A5
+- GET -> OK GET A5
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 41 35 0D 0A]  "OK GET A5<CR><LF>"
+  [OK]     GET -> OK GET A5
+- SET 5A -> OK SET 5A
+  TX: [53 45 54 20 35 41 0A]  "SET 5A<LF>"
+  RX: [4F 4B 20 53 45 54 20 35 41 0D 0A]  "OK SET 5A<CR><LF>"
+  [OK]     SET 5A -> OK SET 5A
+- GET -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET -> OK GET 5A
+- SET FF -> OK SET FF
+  TX: [53 45 54 20 46 46 0A]  "SET FF<LF>"
+  RX: [4F 4B 20 53 45 54 20 46 46 0D 0A]  "OK SET FF<CR><LF>"
+  [OK]     SET FF -> OK SET FF
+- GET -> OK GET FF
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 46 46 0D 0A]  "OK GET FF<CR><LF>"
+  [OK]     GET -> OK GET FF
+- SET 00 -> OK SET 00
+  TX: [53 45 54 20 30 30 0A]  "SET 00<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 30 0D 0A]  "OK SET 00<CR><LF>"
+  [OK]     SET 00 -> OK SET 00
+- GET -> OK GET 00
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 30 30 0D 0A]  "OK GET 00<CR><LF>"
+  [OK]     GET -> OK GET 00
+
+--- Napake (v ostane nespremenjen) ---
+- SET 5A (izhodiščna vrednost za preverjanje napak)
+  TX: [53 45 54 20 35 41 0A]  "SET 5A<LF>"
+  RX: [4F 4B 20 53 45 54 20 35 41 0D 0A]  "OK SET 5A<CR><LF>"
+  [OK]     SET 5A (izhodiščna vrednost za preverjanje napak)
+- prazna vrstica <LF> -> ERR EMPTY
+  TX: [0A]  "<LF>"
+  RX: [45 52 52 20 45 4D 50 54 59 0D 0A]  "ERR EMPTY<CR><LF>"
+  [OK]     prazna vrstica <LF> -> ERR EMPTY
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- prazna vrstica <CR><LF> -> ERR EMPTY
+  TX: [0D 0A]  "<CR><LF>"
+  RX: [45 52 52 20 45 4D 50 54 59 0D 0A]  "ERR EMPTY<CR><LF>"
+  [OK]     prazna vrstica <CR><LF> -> ERR EMPTY
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- UNKNOWN -> ERR CMD
+  TX: [55 4E 4B 4E 4F 57 4E 0A]  "UNKNOWN<LF>"
+  RX: [45 52 52 20 43 4D 44 0D 0A]  "ERR CMD<CR><LF>"
+  [OK]     UNKNOWN -> ERR CMD
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- SET A -> ERR ARG
+  TX: [53 45 54 20 41 0A]  "SET A<LF>"
+  RX: [45 52 52 20 41 52 47 0D 0A]  "ERR ARG<CR><LF>"
+  [OK]     SET A -> ERR ARG
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- SET a5 (male črke) -> ERR ARG
+  TX: [53 45 54 20 61 35 0A]  "SET a5<LF>"
+  RX: [45 52 52 20 41 52 47 0D 0A]  "ERR ARG<CR><LF>"
+  [OK]     SET a5 (male črke) -> ERR ARG
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- SET 100 -> ERR ARG
+  TX: [53 45 54 20 31 30 30 0A]  "SET 100<LF>"
+  RX: [45 52 52 20 41 52 47 0D 0A]  "ERR ARG<CR><LF>"
+  [OK]     SET 100 -> ERR ARG
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- GET 1 -> ERR ARG
+  TX: [47 45 54 20 31 0A]  "GET 1<LF>"
+  RX: [45 52 52 20 41 52 47 0D 0A]  "ERR ARG<CR><LF>"
+  [OK]     GET 1 -> ERR ARG
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- 'PING ' (odvečen presledek) -> ERR ARG
+  TX: [50 49 4E 47 20 0A]  "PING <LF>"
+  RX: [45 52 52 20 41 52 47 0D 0A]  "ERR ARG<CR><LF>"
+  [OK]     'PING ' (odvečen presledek) -> ERR ARG
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+- ping (male črke) -> ERR CMD
+  TX: [70 69 6E 67 0A]  "ping<LF>"
+  RX: [45 52 52 20 43 4D 44 0D 0A]  "ERR CMD<CR><LF>"
+  [OK]     ping (male črke) -> ERR CMD
+- GET po napaki -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po napaki -> OK GET 5A
+
+--- Predolga vrstica ---
+- natanko 32 znakov + <CR><LF> (meja) -> ERR CMD, ne ERR LEN
+  TX: [58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 0D 0A]  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX<CR><LF>"
+  RX: [45 52 52 20 43 4D 44 0D 0A]  "ERR CMD<CR><LF>"
+  [OK]     natanko 32 znakov + <CR><LF> (meja) -> ERR CMD, ne ERR LEN
+- 33 znakov pred <LF> -> en sam ERR LEN
+  TX: [41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 0A]  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA<LF>"
+  RX: [45 52 52 20 4C 45 4E 0D 0A]  "ERR LEN<CR><LF>"
+  [OK]     33 znakov pred <LF> -> en sam ERR LEN
+- PING po predolgi vrstici -> OK PONG
+  TX: [50 49 4E 47 0A]  "PING<LF>"
+  RX: [4F 4B 20 50 4F 4E 47 0D 0A]  "OK PONG<CR><LF>"
+  [OK]     PING po predolgi vrstici -> OK PONG
+- 100 znakov (več USB-paketov) pred <LF> -> en sam ERR LEN
+  TX: [53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 54 20 31 31 20 53 45 0A]  "SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SET 11 SE<LF>"
+  RX: [45 52 52 20 4C 45 4E 0D 0A]  "ERR LEN<CR><LF>"
+  [OK]     100 znakov (več USB-paketov) pred <LF> -> en sam ERR LEN
+- PING po predolgi vrstici -> OK PONG
+  TX: [50 49 4E 47 0A]  "PING<LF>"
+  RX: [4F 4B 20 50 4F 4E 47 0D 0A]  "OK PONG<CR><LF>"
+  [OK]     PING po predolgi vrstici -> OK PONG
+- GET po predolgi vrstici (v nespremenjen) -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     GET po predolgi vrstici (v nespremenjen) -> OK GET 5A
+
+--- Razdeljen ukaz ---
+- SET A5<CR><LF> v treh klicih write(): 'SE' | 'T A5<CR>' | '<LF>'
+  TX (del 1/3, write()): [53 45]  "SE"
+  TX (del 2/3, write()): [54 20 41 35 0D]  "T A5<CR>"
+  TX (del 3/3, write()): [0A]  "<LF>"
+  RX: [4F 4B 20 53 45 54 20 41 35 0D 0A]  "OK SET A5<CR><LF>"
+  [OK]     SET A5<CR><LF> v treh klicih write(): 'SE' | 'T A5<CR>' | '<LF>'
+- GET -> OK GET A5
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 41 35 0D 0A]  "OK GET A5<CR><LF>"
+  [OK]     GET -> OK GET A5
+
+=== PREIZKUS UPORABNIŠKE TIPKE (PA0) ===
+
+1. Spustite tipko
+   (Enter pritisnjen)
+- BTN -> OK BTN 0
+  TX: [42 54 4E 0A]  "BTN<LF>"
+  RX: [4F 4B 20 42 54 4E 20 30 0D 0A]  "OK BTN 0<CR><LF>"
+  [OK]     BTN -> OK BTN 0
+
+2. Pritisnite in držite tipko
+   (Enter pritisnjen)
+- BTN -> OK BTN 1
+  TX: [42 54 4E 0A]  "BTN<LF>"
+  RX: [4F 4B 20 42 54 4E 20 31 0D 0A]  "OK BTN 1<CR><LF>"
+  [OK]     BTN -> OK BTN 1
+
+3. Spustite tipko
+   (Enter pritisnjen)
+- BTN -> OK BTN 0
+  TX: [42 54 4E 0A]  "BTN<LF>"
+  RX: [4F 4B 20 42 54 4E 20 30 0D 0A]  "OK BTN 0<CR><LF>"
+  [OK]     BTN -> OK BTN 0
+
+Izpis odgovorov tipke:
+   "OK BTN 0<CR><LF>"
+   "OK BTN 1<CR><LF>"
+   "OK BTN 0<CR><LF>"
+
+=== BINARNI PROTOKOL ===
+
+--- SET in GET ---
+- SEQ=01: SET v = C3
+  zahteva: LEN=03 SEQ=01 CMD=10(SET) DATA=[C3] CHK=74
+  TX: [A5 03 01 10 C3 74]  "<A5><03><01><10><C3>t"
+  RX: [5A 03 01 00 C3 9B]  -> LEN=03 SEQ=01 STATUS=00(uspeh) DATA=[C3] CHK=9B
+  [OK]     SEQ=01: SET v = C3
+- naslednji SEQ: GET -> C3
+  zahteva: LEN=02 SEQ=02 CMD=11(GET) DATA=[(nič)] CHK=B4
+  TX: [A5 02 02 11 B4]  "<A5><02><02><11><B4>"
+  RX: [5A 03 02 00 C3 98]  -> LEN=03 SEQ=02 STATUS=00(uspeh) DATA=[C3] CHK=98
+  [OK]     naslednji SEQ: GET -> C3
+
+--- Spremenljiva dolžina (ECHO) ---
+- ECHO 00 A5 0A FF -> isti štirje bajti
+  zahteva: LEN=06 SEQ=03 CMD=13(ECHO) DATA=[00 A5 0A FF] CHK=E3
+  TX: [A5 06 03 13 00 A5 0A FF E3]  "<A5><06><03><13><00><A5><LF><FF><E3>"
+  RX: [5A 06 03 00 00 A5 0A FF 0F]  -> LEN=06 SEQ=03 STATUS=00(uspeh) DATA=[00 A5 0A FF] CHK=0F
+  [OK]     ECHO 00 A5 0A FF -> isti štirje bajti
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=04 CMD=11(GET) DATA=[(nič)] CHK=B2
+  TX: [A5 02 04 11 B2]  "<A5><02><04><11><B2>"
+  RX: [5A 03 04 00 C3 9E]  -> LEN=03 SEQ=04 STATUS=00(uspeh) DATA=[C3] CHK=9E
+  [OK]     binarni GET -> v = C3
+- ECHO brez podatkov (LEN=2)
+  zahteva: LEN=02 SEQ=05 CMD=13(ECHO) DATA=[(nič)] CHK=B1
+  TX: [A5 02 05 13 B1]  "<A5><02><05><13><B1>"
+  RX: [5A 02 05 00 5D]  -> LEN=02 SEQ=05 STATUS=00(uspeh) DATA=[(nič)] CHK=5D
+  [OK]     ECHO brez podatkov (LEN=2)
+- ECHO 8 bajtov (LEN=10, največ) z 0D 0A A5
+  zahteva: LEN=0A SEQ=06 CMD=13(ECHO) DATA=[0D 0A A5 5A 01 02 03 04] CHK=46
+  TX: [A5 0A 06 13 0D 0A A5 5A 01 02 03 04 46]  "<A5><LF><06><13><CR><LF><A5>Z<01><02><03><04>F"
+  RX: [5A 0A 06 00 0D 0A A5 5A 01 02 03 04 AA]  -> LEN=0A SEQ=06 STATUS=00(uspeh) DATA=[0D 0A A5 5A 01 02 03 04] CHK=AA
+  [OK]     ECHO 8 bajtov (LEN=10, največ) z 0D 0A A5
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=07 CMD=11(GET) DATA=[(nič)] CHK=B1
+  TX: [A5 02 07 11 B1]  "<A5><02><07><11><B1>"
+  RX: [5A 03 07 00 C3 9D]  -> LEN=03 SEQ=07 STATUS=00(uspeh) DATA=[C3] CHK=9D
+  [OK]     binarni GET -> v = C3
+
+--- Napake (odgovor vsebuje nespremenjen v = C3) ---
+- neznan CMD 0x7F -> STATUS 01
+  zahteva: LEN=02 SEQ=08 CMD=7F(?) DATA=[(nič)] CHK=D0
+  TX: [A5 02 08 7F D0]  "<A5><02><08><7F><D0>"
+  RX: [5A 03 08 01 C3 93]  -> LEN=03 SEQ=08 STATUS=01(neznan CMD) DATA=[C3] CHK=93
+  [OK]     neznan CMD 0x7F -> STATUS 01
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=09 CMD=11(GET) DATA=[(nič)] CHK=BF
+  TX: [A5 02 09 11 BF]  "<A5><02><09><11><BF>"
+  RX: [5A 03 09 00 C3 93]  -> LEN=03 SEQ=09 STATUS=00(uspeh) DATA=[C3] CHK=93
+  [OK]     binarni GET -> v = C3
+- GET z enim podatkom -> STATUS 02
+  zahteva: LEN=03 SEQ=0A CMD=11(GET) DATA=[55] CHK=E8
+  TX: [A5 03 0A 11 55 E8]  "<A5><03><LF><11>U<E8>"
+  RX: [5A 03 0A 02 C3 92]  -> LEN=03 SEQ=0A STATUS=02(napačno število podatkov) DATA=[C3] CHK=92
+  [OK]     GET z enim podatkom -> STATUS 02
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=0B CMD=11(GET) DATA=[(nič)] CHK=BD
+  TX: [A5 02 0B 11 BD]  "<A5><02><0B><11><BD>"
+  RX: [5A 03 0B 00 C3 91]  -> LEN=03 SEQ=0B STATUS=00(uspeh) DATA=[C3] CHK=91
+  [OK]     binarni GET -> v = C3
+- SET z dvema podatkoma -> STATUS 02
+  zahteva: LEN=04 SEQ=0C CMD=10(SET) DATA=[11 22] CHK=8E
+  TX: [A5 04 0C 10 11 22 8E]  "<A5><04><0C><10><11>"<8E>"
+  RX: [5A 03 0C 02 C3 94]  -> LEN=03 SEQ=0C STATUS=02(napačno število podatkov) DATA=[C3] CHK=94
+  [OK]     SET z dvema podatkoma -> STATUS 02
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=0D CMD=11(GET) DATA=[(nič)] CHK=BB
+  TX: [A5 02 0D 11 BB]  "<A5><02><CR><11><BB>"
+  RX: [5A 03 0D 00 C3 97]  -> LEN=03 SEQ=0D STATUS=00(uspeh) DATA=[C3] CHK=97
+  [OK]     binarni GET -> v = C3
+- SET 00 s pokvarjenim CHK -> STATUS 03 (prejeti SEQ)
+  zahteva: LEN=03 SEQ=0E CMD=10(SET) DATA=[00] CHK=47 (CHK NAPAČEN!)
+  TX: [A5 03 0E 10 00 47]  "<A5><03><0E><10><00>G"
+  RX: [5A 03 0E 03 C3 97]  -> LEN=03 SEQ=0E STATUS=03(napačen CHK) DATA=[C3] CHK=97
+  [OK]     SET 00 s pokvarjenim CHK -> STATUS 03 (prejeti SEQ)
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=0F CMD=11(GET) DATA=[(nič)] CHK=B9
+  TX: [A5 02 0F 11 B9]  "<A5><02><0F><11><B9>"
+  RX: [5A 03 0F 00 C3 95]  -> LEN=03 SEQ=0F STATUS=00(uspeh) DATA=[C3] CHK=95
+  [OK]     binarni GET -> v = C3
+
+--- LEN izven 2..10: okvir zavržen brez odgovora, bajti do 0xA5 ignorirani ---
+- LEN = 0B -> brez odgovora
+  TX: [A5 0B 01 10 00 50 49 4E 47 0A]  "<A5><0B><01><10><00>PING<LF>"
+  [OK]     LEN = 0B -> brez odgovora (tudi 'PING<LF>' za njim se ignorira)
+- binarni GET -> v = C3
+  zahteva: LEN=02 SEQ=10 CMD=11(GET) DATA=[(nič)] CHK=A6
+  TX: [A5 02 10 11 A6]  "<A5><02><10><11><A6>"
+  RX: [5A 03 10 00 C3 8A]  -> LEN=03 SEQ=10 STATUS=00(uspeh) DATA=[C3] CHK=8A
+  [OK]     binarni GET -> v = C3
+
+--- Razdeljen okvir ---
+- GET v treh klicih write(): A5 | LEN SEQ | CMD CHK
+  zahteva: LEN=02 SEQ=11 CMD=11(GET) DATA=[(nič)] CHK=A7
+  TX (del 1/3, write()): [A5]  "<A5>"
+  TX (del 2/3, write()): [02 11]  "<02><11>"
+  TX (del 3/3, write()): [11 A7]  "<11><A7>"
+  RX: [5A 03 11 00 C3 8B]  -> LEN=03 SEQ=11 STATUS=00(uspeh) DATA=[C3] CHK=8B
+  [OK]     GET v treh klicih write(): A5 | LEN SEQ | CMD CHK
+- SET C3 po bajtih (6 klicev write())
+  zahteva: LEN=03 SEQ=12 CMD=10(SET) DATA=[C3] CHK=67
+  TX (del 1/6, write()): [A5]  "<A5>"
+  TX (del 2/6, write()): [03]  "<03>"
+  TX (del 3/6, write()): [12]  "<12>"
+  TX (del 4/6, write()): [10]  "<10>"
+  TX (del 5/6, write()): [C3]  "<C3>"
+  TX (del 6/6, write()): [67]  "g"
+  RX: [5A 03 12 00 C3 88]  -> LEN=03 SEQ=12 STATUS=00(uspeh) DATA=[C3] CHK=88
+  [OK]     SET C3 po bajtih (6 klicev write())
+
+=== SKUPNO STANJE (besedilni <-> binarni) ===
+- besedilni SET A5
+  TX: [53 45 54 20 41 35 0A]  "SET A5<LF>"
+  RX: [4F 4B 20 53 45 54 20 41 35 0D 0A]  "OK SET A5<CR><LF>"
+  [OK]     besedilni SET A5
+- binarni GET -> A5
+  zahteva: LEN=02 SEQ=13 CMD=11(GET) DATA=[(nič)] CHK=A5
+  TX: [A5 02 13 11 A5]  "<A5><02><13><11><A5>"
+  RX: [5A 03 13 00 A5 EF]  -> LEN=03 SEQ=13 STATUS=00(uspeh) DATA=[A5] CHK=EF
+  [OK]     binarni GET -> A5
+- binarni SET 5A
+  zahteva: LEN=03 SEQ=14 CMD=10(SET) DATA=[5A] CHK=F8
+  TX: [A5 03 14 10 5A F8]  "<A5><03><14><10>Z<F8>"
+  RX: [5A 03 14 00 5A 17]  -> LEN=03 SEQ=14 STATUS=00(uspeh) DATA=[5A] CHK=17
+  [OK]     binarni SET 5A
+- besedilni GET -> OK GET 5A
+  TX: [47 45 54 0A]  "GET<LF>"
+  RX: [4F 4B 20 47 45 54 20 35 41 0D 0A]  "OK GET 5A<CR><LF>"
+  [OK]     besedilni GET -> OK GET 5A
+
+--- Okvir in vrstica zaporedoma, brez ponastavitve ---
+- binarni GET -> 5A
+  zahteva: LEN=02 SEQ=15 CMD=11(GET) DATA=[(nič)] CHK=A3
+  TX: [A5 02 15 11 A3]  "<A5><02><15><11><A3>"
+  RX: [5A 03 15 00 5A 16]  -> LEN=03 SEQ=15 STATUS=00(uspeh) DATA=[5A] CHK=16
+  [OK]     binarni GET -> 5A
+- takoj za njim PING
+  TX: [50 49 4E 47 0A]  "PING<LF>"
+  RX: [4F 4B 20 50 4F 4E 47 0D 0A]  "OK PONG<CR><LF>"
+  [OK]     takoj za njim PING
+- RESET<CR><LF> -> OK RESET 00 (pospravimo za seboj)
+  TX: [52 45 53 45 54 0D 0A]  "RESET<CR><LF>"
+  RX: [4F 4B 20 52 45 53 45 54 20 30 30 0D 0A]  "OK RESET 00<CR><LF>"
+  [OK]     RESET<CR><LF> -> OK RESET 00 (pospravimo za seboj)
+
+=== TABELA BESEDILNIH UKAZOV (za poročilo) ===
+Zahteva                                  | Odgovor
+"RESET<CR><LF>"                          | "OK RESET 00<CR><LF>"
+"PING<LF>"                               | "OK PONG<CR><LF>"
+"GET<LF>"                                | "OK GET 00<CR><LF>"
+"SET A5<LF>"                             | "OK SET A5<CR><LF>"
+"<LF>"                                   | "ERR EMPTY<CR><LF>"
+"UNKNOWN<LF>"                            | "ERR CMD<CR><LF>"
+"SET A<LF>"                              | "ERR ARG<CR><LF>"
+"SET 100<LF>"                            | "ERR ARG<CR><LF>"
+"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA<LF>"  | "ERR LEN<CR><LF>"
+"GET<LF>"                                | "OK GET 5A<CR><LF>"
+
+=== TABELA BINARNIH ZAHTEV IN ODGOVOROV (za poročilo) ===
+smer    okvir                               LEN SEQ CMD/ST DATA                     CHK
+zahteva A5 03 01 10 C3 74                   03  01  10     C3                       74
+odgovor 5A 03 01 00 C3 9B                   03  01  00     C3                       9B
+zahteva A5 02 02 11 B4                      02  02  11     (nič)                    B4
+odgovor 5A 03 02 00 C3 98                   03  02  00     C3                       98
+zahteva A5 06 03 13 00 A5 0A FF E3          06  03  13     00 A5 0A FF              E3
+odgovor 5A 06 03 00 00 A5 0A FF 0F          06  03  00     00 A5 0A FF              0F
+zahteva A5 02 08 7F D0                      02  08  7F     (nič)                    D0
+odgovor 5A 03 08 01 C3 93                   03  08  01     C3                       93
+zahteva A5 03 0A 11 55 E8                   03  0A  11     55                       E8
+odgovor 5A 03 0A 02 C3 92                   03  0A  02     C3                       92
+zahteva A5 03 0E 10 00 47                   03  0E  10     00                       47
+odgovor 5A 03 0E 03 C3 97                   03  0E  03     C3                       97
+zahteva A5 02 13 11 A5                      02  13  11     (nič)                    A5
+odgovor 5A 03 13 00 A5 EF                   03  13  00     A5                       EF
+
+======================================================================
+Povzetek: 71 uspešnih, 0 neuspešnih preverjanj
+USPEH
+
+======================================================================
+VIZUALNI PREIZKUS LED (--led-demo)  2026-11-13 12:05:40
+======================================================================
+Vrata COM3 odprta: 115200 bit/s, 8 podatkovnih bitov, brez paritete, 1 stop bit, časovna omejitev 500 ms
+Vsaka vrednost ostane prikazana 1 s. Pričakovano:
+  01..80 -> po ena LED od PE08 do PE15, A5 / 5A -> vzorec bitov, FF -> vse, 00 -> nobena
+
+v = 01 = 00000001b  -> svetijo: PE08
+- SET 01 -> OK SET 01
+  TX: [53 45 54 20 30 31 0A]  "SET 01<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 31 0D 0A]  "OK SET 01<CR><LF>"
+  [OK]     SET 01 -> OK SET 01
+
+v = 02 = 00000010b  -> svetijo: PE09
+- SET 02 -> OK SET 02
+  TX: [53 45 54 20 30 32 0A]  "SET 02<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 32 0D 0A]  "OK SET 02<CR><LF>"
+  [OK]     SET 02 -> OK SET 02
+
+v = 04 = 00000100b  -> svetijo: PE10
+- SET 04 -> OK SET 04
+  TX: [53 45 54 20 30 34 0A]  "SET 04<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 34 0D 0A]  "OK SET 04<CR><LF>"
+  [OK]     SET 04 -> OK SET 04
+
+v = 08 = 00001000b  -> svetijo: PE11
+- SET 08 -> OK SET 08
+  TX: [53 45 54 20 30 38 0A]  "SET 08<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 38 0D 0A]  "OK SET 08<CR><LF>"
+  [OK]     SET 08 -> OK SET 08
+
+v = 10 = 00010000b  -> svetijo: PE12
+- SET 10 -> OK SET 10
+  TX: [53 45 54 20 31 30 0A]  "SET 10<LF>"
+  RX: [4F 4B 20 53 45 54 20 31 30 0D 0A]  "OK SET 10<CR><LF>"
+  [OK]     SET 10 -> OK SET 10
+
+v = 20 = 00100000b  -> svetijo: PE13
+- SET 20 -> OK SET 20
+  TX: [53 45 54 20 32 30 0A]  "SET 20<LF>"
+  RX: [4F 4B 20 53 45 54 20 32 30 0D 0A]  "OK SET 20<CR><LF>"
+  [OK]     SET 20 -> OK SET 20
+
+v = 40 = 01000000b  -> svetijo: PE14
+- SET 40 -> OK SET 40
+  TX: [53 45 54 20 34 30 0A]  "SET 40<LF>"
+  RX: [4F 4B 20 53 45 54 20 34 30 0D 0A]  "OK SET 40<CR><LF>"
+  [OK]     SET 40 -> OK SET 40
+
+v = 80 = 10000000b  -> svetijo: PE15
+- SET 80 -> OK SET 80
+  TX: [53 45 54 20 38 30 0A]  "SET 80<LF>"
+  RX: [4F 4B 20 53 45 54 20 38 30 0D 0A]  "OK SET 80<CR><LF>"
+  [OK]     SET 80 -> OK SET 80
+
+v = A5 = 10100101b  -> svetijo: PE08, PE10, PE13, PE15
+- SET A5 -> OK SET A5
+  TX: [53 45 54 20 41 35 0A]  "SET A5<LF>"
+  RX: [4F 4B 20 53 45 54 20 41 35 0D 0A]  "OK SET A5<CR><LF>"
+  [OK]     SET A5 -> OK SET A5
+
+v = 5A = 01011010b  -> svetijo: PE09, PE11, PE12, PE14
+- SET 5A -> OK SET 5A
+  TX: [53 45 54 20 35 41 0A]  "SET 5A<LF>"
+  RX: [4F 4B 20 53 45 54 20 35 41 0D 0A]  "OK SET 5A<CR><LF>"
+  [OK]     SET 5A -> OK SET 5A
+
+v = FF = 11111111b  -> svetijo: PE08, PE09, PE10, PE11, PE12, PE13, PE14, PE15
+- SET FF -> OK SET FF
+  TX: [53 45 54 20 46 46 0A]  "SET FF<LF>"
+  RX: [4F 4B 20 53 45 54 20 46 46 0D 0A]  "OK SET FF<CR><LF>"
+  [OK]     SET FF -> OK SET FF
+
+v = 00 = 00000000b  -> svetijo: nobena
+- SET 00 -> OK SET 00
+  TX: [53 45 54 20 30 30 0A]  "SET 00<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 30 0D 0A]  "OK SET 00<CR><LF>"
+  [OK]     SET 00 -> OK SET 00
+
+Povzetek: 12 uspešnih, 0 neuspešnih preverjanj
+USPEH
+
+======================================================================
+VIZUALNI PREIZKUS LED (--led-demo)  2026-11-13 12:06:15
+======================================================================
+Vrata COM3 odprta: 115200 bit/s, 8 podatkovnih bitov, brez paritete, 1 stop bit, časovna omejitev 500 ms
+Vsaka vrednost ostane prikazana 1 s. Pričakovano:
+  01..80 -> po ena LED od PE08 do PE15, A5 / 5A -> vzorec bitov, FF -> vse, 00 -> nobena
+
+v = 01 = 00000001b  -> svetijo: PE08
+- SET 01 -> OK SET 01
+  TX: [53 45 54 20 30 31 0A]  "SET 01<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 31 0D 0A]  "OK SET 01<CR><LF>"
+  [OK]     SET 01 -> OK SET 01
+
+v = 02 = 00000010b  -> svetijo: PE09
+- SET 02 -> OK SET 02
+  TX: [53 45 54 20 30 32 0A]  "SET 02<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 32 0D 0A]  "OK SET 02<CR><LF>"
+  [OK]     SET 02 -> OK SET 02
+
+v = 04 = 00000100b  -> svetijo: PE10
+- SET 04 -> OK SET 04
+  TX: [53 45 54 20 30 34 0A]  "SET 04<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 34 0D 0A]  "OK SET 04<CR><LF>"
+  [OK]     SET 04 -> OK SET 04
+
+v = 08 = 00001000b  -> svetijo: PE11
+- SET 08 -> OK SET 08
+  TX: [53 45 54 20 30 38 0A]  "SET 08<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 38 0D 0A]  "OK SET 08<CR><LF>"
+  [OK]     SET 08 -> OK SET 08
+
+v = 10 = 00010000b  -> svetijo: PE12
+- SET 10 -> OK SET 10
+  TX: [53 45 54 20 31 30 0A]  "SET 10<LF>"
+  RX: [4F 4B 20 53 45 54 20 31 30 0D 0A]  "OK SET 10<CR><LF>"
+  [OK]     SET 10 -> OK SET 10
+
+v = 20 = 00100000b  -> svetijo: PE13
+- SET 20 -> OK SET 20
+  TX: [53 45 54 20 32 30 0A]  "SET 20<LF>"
+  RX: [4F 4B 20 53 45 54 20 32 30 0D 0A]  "OK SET 20<CR><LF>"
+  [OK]     SET 20 -> OK SET 20
+
+v = 40 = 01000000b  -> svetijo: PE14
+- SET 40 -> OK SET 40
+  TX: [53 45 54 20 34 30 0A]  "SET 40<LF>"
+  RX: [4F 4B 20 53 45 54 20 34 30 0D 0A]  "OK SET 40<CR><LF>"
+  [OK]     SET 40 -> OK SET 40
+
+v = 80 = 10000000b  -> svetijo: PE15
+- SET 80 -> OK SET 80
+  TX: [53 45 54 20 38 30 0A]  "SET 80<LF>"
+  RX: [4F 4B 20 53 45 54 20 38 30 0D 0A]  "OK SET 80<CR><LF>"
+  [OK]     SET 80 -> OK SET 80
+
+v = A5 = 10100101b  -> svetijo: PE08, PE10, PE13, PE15
+- SET A5 -> OK SET A5
+  TX: [53 45 54 20 41 35 0A]  "SET A5<LF>"
+  RX: [4F 4B 20 53 45 54 20 41 35 0D 0A]  "OK SET A5<CR><LF>"
+  [OK]     SET A5 -> OK SET A5
+
+v = 5A = 01011010b  -> svetijo: PE09, PE11, PE12, PE14
+- SET 5A -> OK SET 5A
+  TX: [53 45 54 20 35 41 0A]  "SET 5A<LF>"
+  RX: [4F 4B 20 53 45 54 20 35 41 0D 0A]  "OK SET 5A<CR><LF>"
+  [OK]     SET 5A -> OK SET 5A
+
+v = FF = 11111111b  -> svetijo: PE08, PE09, PE10, PE11, PE12, PE13, PE14, PE15
+- SET FF -> OK SET FF
+  TX: [53 45 54 20 46 46 0A]  "SET FF<LF>"
+  RX: [4F 4B 20 53 45 54 20 46 46 0D 0A]  "OK SET FF<CR><LF>"
+  [OK]     SET FF -> OK SET FF
+
+v = 00 = 00000000b  -> svetijo: nobena
+- SET 00 -> OK SET 00
+  TX: [53 45 54 20 30 30 0A]  "SET 00<LF>"
+  RX: [4F 4B 20 53 45 54 20 30 30 0D 0A]  "OK SET 00<CR><LF>"
+  [OK]     SET 00 -> OK SET 00
+
+Povzetek: 12 uspešnih, 0 neuspešnih preverjanj
+USPEH
