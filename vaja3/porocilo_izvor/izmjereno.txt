@@ -1,0 +1,13 @@
+Meritev 1 (2026-12-08, Logic16, 4 MS/s):
+  nizka faza  M0 = 100.004 ms
+  visoka faza M1 = 100.00425 ms
+  perioda     M2 = 200.00825 ms
+Meritev 2 (hover sirine PA0):
+  1. kratak = 119.368 ms
+  dug       = 756.633 ms
+  2. kratak = 144.840 ms
+  (stari firmware, potrditev spusta 30 ms) kasnjenja M3=28.547 M4=28.145 M5=27.753 ms -> ISPOD 30, ODBACENO
+  M6 faza PE08 med dolgim pritiskom = 100.004 ms
+  -> firmware popravljen 2026-12-08: potrditev spusta 33 ms (RELEASE_MS); meritev 2 treba ponoviti
+Meritev 2, novi firmware (33 ms), pokusaj 1: M0=71.421 M1=784.930 M2=83.629 M3=31.059 M4=31.787 M5=31.439 M6=100.004 -> kratki pritisci < 100 ms, PONOVITI
+Meritev 2 FINALNO (firmware 33 ms): M0=193.97775 M1=752.91325 M2=221.736 M3=31.611819 M4=31.2175 M5=31.01825 M6=100.00375 ms -> SVE OK

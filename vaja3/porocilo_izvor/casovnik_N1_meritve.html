@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<title>Časovniki N1 – meritve</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #111; line-height: 1.4; }
+  h1 { font-size: 16pt; margin: 0 0 2mm; }
+  h2 { font-size: 12.5pt; margin: 5mm 0 2mm; border-bottom: 1px solid #999; padding-bottom: 1mm; }
+  .meta { color: #333; margin-bottom: 3mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0; }
+  th, td { border: 1px solid #888; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #e8e8e8; }
+  td.num { text-align: right; white-space: nowrap; }
+  td.ok { text-align: center; color: #0a7a2a; font-weight: bold; }
+  img { width: 100%; border: 1px solid #aaa; margin: 1mm 0 0; }
+  .cap { font-size: 9pt; color: #444; margin: 0 0 2mm; }
+  .page-break { page-break-before: always; }
+  p.dokaz { background: #f2f6fb; border-left: 3px solid #4a78b0; padding: 2mm 3mm; margin: 2mm 0; }
+  .note { font-size: 9.5pt; color: #333; }
+</style>
+</head>
+<body>
+
+<h1>N1 – periodična prekinitev in merjenje trajanja pritiska</h1>
+<div class="meta">Razvojna ploščica STM32F3Discovery · TIM2: notranja ura 72 MHz (HSE 8 MHz × 9, APB1 /2 → časovnik ×2),
+PSC = 71, ARR = 999 → 72 MHz / (72 · 1000) = 1 kHz (posodobitvena prekinitev vsako 1 ms) ·
+logični analizator Logic16, Logic2, 4 MS/s, skupna masa GND.</div>
+
+<h2>Meritev 1 – perioda časovnika (PE08)</h2>
+<img src="meritev1_crop.png" alt="Logic2 – meritev 1 (PE08)">
+<p class="cap">Markerji: M0 – nizko stanje, M1 – visoko stanje, M2 – celotna perioda signala PE08 (zajem 10 s, ≈ 50 period).</p>
+
+<h2>Meritev 2 – kratek in dolg pritisk (PA0, PE08, PE09, PE10, PE15)</h2>
+<img src="meritev2_crop.png" alt="Logic2 – meritev 2, celotno zaporedje">
+<p class="cap">Celotno zaporedje po ponastavitvi: kratek pritisk (PE09 → PE10), dolg pritisk (PE15 → 1, položaj PE10 ostane),
+kratek pritisk (PE10 → PE09 v smeri nazaj). M0–M2 – trajanje pritiskov, M3–M5 – zakasnitev odziva po zadnjem
+padajočem robu PA0, M6 – faza PE08 med dolgim pritiskom.</p>
+
+
+<img class="page-break" style="display:block" src="meritev2_zoom_crop.png" alt="Logic2 – meritev 2, povečava med dolgim pritiskom">
+<p class="cap">Povečava med dolgim pritiskom: PE08 neprekinjeno preklaplja (M6 = 100,004 ms), medtem ko je PA0 v stanju 1.</p>
+
+<h2>Zahtevani in izmerjeni časi</h2>
+<table>
+  <tr><th>Meritev</th><th>Količina</th><th>Zahtevano</th><th>Izmerjeno</th><th>OK</th></tr>
+  <tr><td rowspan="3">1</td><td>PE08 – nizko stanje (M0)</td><td class="num">100 ms ± 2 ms</td><td class="num">100,004 ms</td><td class="ok">✓</td></tr>
+  <tr><td>PE08 – visoko stanje (M1)</td><td class="num">100 ms ± 2 ms</td><td class="num">100,004 ms</td><td class="ok">✓</td></tr>
+  <tr><td>PE08 – perioda (M2)</td><td class="num">200 ms ± 4 ms</td><td class="num">200,008 ms</td><td class="ok">✓</td></tr>
+  <tr><td rowspan="7">2</td><td>1. kratek pritisk t<sub>P</sub>, PE09 → PE10 (M0)</td><td class="num">100–300 ms</td><td class="num">193,978 ms</td><td class="ok">✓</td></tr>
+  <tr><td>dolg pritisk t<sub>P</sub>, PE15 → 1, položaj PE10 ostane (M1)</td><td class="num">700–1000 ms</td><td class="num">752,913 ms</td><td class="ok">✓</td></tr>
+  <tr><td>2. kratek pritisk t<sub>P</sub>, PE10 → PE09 v smeri nazaj (M2)</td><td class="num">100–300 ms</td><td class="num">221,736 ms</td><td class="ok">✓</td></tr>
+  <tr><td>zakasnitev odziva po 1. kratkem pritisku (M3)</td><td class="num">30–35 ms</td><td class="num">31,612 ms</td><td class="ok">✓</td></tr>
+  <tr><td>zakasnitev odziva po dolgem pritisku (M4)</td><td class="num">30–35 ms</td><td class="num">31,218 ms</td><td class="ok">✓</td></tr>
+  <tr><td>zakasnitev odziva po 2. kratkem pritisku (M5)</td><td class="num">30–35 ms</td><td class="num">31,018 ms</td><td class="ok">✓</td></tr>
+  <tr><td>faza PE08 med dolgim pritiskom (M6)</td><td class="num">100 ms ± 2 ms</td><td class="num">100,004 ms</td><td class="ok">✓</td></tr>
+</table>
+<p class="note">Opomba: tipka B1 ima na PA0 RC-filter, zato padajoči rob PA0 ni strm in ga mikrokrmilnik zazna približno 2 ms
+prej kot logični analizator. Spust je zato potrjen po 33 ms neprekinjenega stanja 0 (zahteva: najmanj 30 ms), tako da
+je odziv, izmerjen od padajočega roba na analizatorju, v območju 30–35 ms.</p>
+
+<h2>Kaj dokazuje posamezna meritev</h2>
+<p class="dokaz"><b>Meritev 1</b> dokazuje, da 1-ms posodobitvena prekinitev časovnika TIM2 daje natančen časovni
+interval, saj PE08 neprekinjeno preklaplja s fazama po 100 ms in periodo 200 ms znotraj dovoljenega odstopanja.</p>
+<p class="dokaz"><b>Meritev 2</b> dokazuje, da program pravilno izmeri trajanje pritiska in ga razvrsti kot kratek
+(premik položaja v trenutni smeri) ali dolg (samo obrat smeri in PE15), da se odziv zgodi enkrat 30–35 ms po zadnjem
+padajočem robu PA0 in da PE08 med tem neovirano preklaplja.</p>
+
+</body>
+</html>
