@@ -8,10 +8,8 @@ built with `make` + `arm-none-eabi-gcc` and debugged from VS Code.
 |---|---|
 | `vaja0-blink` | First board bring-up: clock setup and LED blinking |
 | `vaja1` | GPIO: LEDs and the user button, patterns driven from code |
-| `vaja1-defense` | Variants solved live at the lab defense (`zag_pari`, `zag_tri`) |
 | `vaja2` | USB CDC virtual COM port: commands from the PC, replies from the board, Python test client (`cdc_n1_test.py`) |
 | `vaja3` | Hardware timers and interrupts, verified with a logic analyzer: Saleae `.sal` captures and a [measurement report](vaja3/casovnik_N1_meritve.pdf) in Slovenian (source in `porocilo_izvor/`) |
-| `vaja3-defense` | `vaja3` prepared for the lab defense: timings and LED settings are constants at the top of `main.c`, and each button event has its own function. To build it, copy `main.c` over `vaja3/Core/Src/main.c` |
 | `vaja4` | Reading on-board sensors and streaming them over USB, with a Python viewer (`senzorji_n1_prikaz.py`) |
 | `vscode-template` | VS Code build / flash / debug setup reused by every lab |
 
